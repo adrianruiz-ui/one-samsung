@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One Samsung · Planeación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0f1015;color:#fff;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;-webkit-font-smoothing:antialiased;overflow:hidden}
+.glow{position:fixed;inset:-30%;background:radial-gradient(40% 40% at 30% 35%,rgba(35,67,216,.35),transparent 70%),radial-gradient(35% 35% at 72% 65%,rgba(14,138,116,.28),transparent 70%);filter:blur(20px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,-2%) scale(1.05)}}
+main{position:relative;text-align:center;padding:32px;max-width:520px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#2343d8,#0e8a74);display:grid;place-items:center;font-weight:700;font-size:22px;margin:0 auto 26px;box-shadow:0 20px 50px rgba(35,67,216,.35)}
+h1{font-size:40px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+p{color:#a7a9b3;font-size:15px;line-height:1.6;margin-top:14px}
+.tags{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:500;color:#d8d9e0;background:rgba(255,255,255,.07);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:7px}
+.tags i{width:7px;height:7px;border-radius:50%}
+a.go{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:#fff;color:#0f1015;text-decoration:none;font-weight:600;font-size:15px;border-radius:14px;padding:15px 26px;transition:transform .15s,box-shadow .15s;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+a.go:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.note{font-size:12px;color:#6f727d;margin-top:20px}
+.bar{height:3px;width:160px;margin:26px auto 0;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b77ff,#2fd3b4);animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main>
+  <div class="logo">S</div>
+  <h1>One Samsung<br>Planeación</h1>
+  <p>Captura semanal de MX y CE, vista maestra One Samsung y alertas de empalme, conectada en vivo a las planeaciones en Google Sheets.</p>
+  <div class="tags"><span><i style="background:#5b77ff"></i>MX</span><span><i style="background:#2fd3b4"></i>CE</span><span>Sincronizado con Sheets</span></div>
+  <a class="go" id="go" href="#">Abrir planeación →</a>
+  <div class="bar" id="bar"><i></i></div>
+  <div class="note">Solo cuentas @ganem.mx. Si no has iniciado sesión, Google te la pedirá.</div>
+</main>
+<script>
+var APP='https://script.google.com/a/macros/ganem.mx/s/AKfycbyB2OP_u07HCn7Bo9-cl5lb4ng3LR-9oCSpDG9qkRL0hNDQNDGhNTeiVczte1WpG2Ph/exec';
+var q=new URLSearchParams(location.search),u=APP+'?app=planeacion';
+var l=q.get('lunes');if(l&&/^\d{4}-\d{2}-\d{2}$/.test(l))u+='&lunes='+l;
+document.getElementById('go').href=u;
+if(q.get('quedarse')===null)setTimeout(function(){location.href=u},1600);else document.getElementById('bar').style.display='none';
+</script>
+</body>
+</html>
